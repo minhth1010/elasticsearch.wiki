@@ -1,5 +1,3 @@
-# SEARCHING WITH RELEVANCY
-
 * Cách tính điểm trong Lucene và Elasticsearch
 * Cách tăng điểm với câu query hoặc field
 * Hiểu về term frequency, inverse document frequency và các hệ số liên quan khác
@@ -49,6 +47,23 @@ Công thức tính điểm mặc định của Lucene được biết đến là
 
 ![](https://ayende.com/blog/Images/Windows-Live-Writer/Peeking-into-Lucene-The-term-doc-frequen_10A3E/image_thumb.png)
 
+- tf = sqrt(term-freq) 
+tần suất term xuất hiện trong document
 
+- idf = log(numDocs/(docFreq+1)) + 1
+term phổ biến sẽ ít quan trọng hơn term không phổ biến
 
+- coord = overlap / maxOverlap
+trong các terms nằm trong câu truy vấn, document nào chứa nhiều term hơn thì điểm cao hơn
 
+- lengthNorm = 1/sqrt(numTerms)
+term phù hợp nằm trong fiel mà có ít term thì điểm term đó sẽ cao hơn
+
+- queryNorm = 1/sqrt(sumOfSquaredWeights) 
+hệ số chuẩn hoá để tính điểm, không liên quan đến việc tính độ liên quan của document
+
+Chúng ta có thể phát biểu công thức như sau: Điểm của câu truy vấn q và tài liệu d (cho các thuật ngữ t trong câu truy vấn) của căn bậc hai tần số của term trong tài liệu d, nhân tần số tài liệu nghịch đảo của term bình phương, nhân với hệ số chuẩn hóa cho trường trong tài liệu, nhân với mức tăng cho term.
+
+ Hai điều còn thiếu: yếu tố phối hợp và chuẩn hóa truy vấn. Yếu tố phối hợp có tính đến số lượng tài liệu đã được tìm kiếm và bao nhiêu thuật ngữ được tìm thấy.
+
+# 6.2 Other scoring methods
