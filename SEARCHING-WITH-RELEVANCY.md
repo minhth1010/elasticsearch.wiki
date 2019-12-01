@@ -67,3 +67,10 @@ Chúng ta có thể phát biểu công thức như sau: Điểm của câu truy 
  Hai điều còn thiếu: yếu tố phối hợp và chuẩn hóa truy vấn. Yếu tố phối hợp có tính đến số lượng tài liệu đã được tìm kiếm và bao nhiêu thuật ngữ được tìm thấy.
 
 # 6.2 Other scoring methods
+
+# 6.3 Boosting
+
+Boosting là quá trình bạn có thể thay đổi mức độ liên quan của một tài liệu. Bạn có thể boosting trong lúc đánh indexing hoặc lúc truy vấn query.
+Vì việc boosting các tài liệu trong lúc lưu trữ dữ liệu index và cách duy nhất để tính toán lại là re-index và công việc khá tốn kém hiệu năng nên nếu không cần thiết thì chúng ta nên boosting lúc truy vấn để sử dụng linh hoạt hơn.
+
+# 6.3.1 Boosting at index time
