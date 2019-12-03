@@ -74,3 +74,53 @@ Boosting là quá trình bạn có thể thay đổi mức độ liên quan củ
 Vì việc boosting các tài liệu trong lúc lưu trữ dữ liệu index và cách duy nhất để tính toán lại là re-index và công việc khá tốn kém hiệu năng nên nếu không cần thiết thì chúng ta nên boosting lúc truy vấn để sử dụng linh hoạt hơn.
 
 # 6.3.1 Boosting at index time
+
+Mặc dù chúng tôi không khuyến khích boostinng trong lúc đánh index, nhưng đôi khi nó cũng có ích ở một số trường hợp.
+Chỉ cần khai báo boost với file muốn tăng điểm trong mapping.
+
+curl -XPUT 'localhost:9200/get-together' -d' {
+"mappings": {
+  "group": {
+    "properties": {
+      "name": {
+        "boost": 2.0,
+        "type": "string"
+      },
+     }
+    }
+   }
+  }
+
+Sau khi mapping, bất kì document được đánh index nó sẽ tự động tính score với boost.
+Một lý do khác để không boosting trong lúc indexing là khi đặt boost vào 1 field và muốn đặt boost cho những field khác, thì trọng số boost sẽ tăng lên theo cấp số nhân.
+
+# 6.3.2 Boosting at query time
+
+Hầu hết các câu truy vấn trong Elasticsearch đều hỗ trợ boosting. Có nhiều cách linh hoạt để tính điểm với function_score. Chỉ cần thêm tham số boost trong câu query:
+
+"match": {
+  "description": {
+    "query": "elasticsearch big data",
+    "boost": 2.5
+  }
+}
+
+# 6.3.3 Queries spanning multiple fields
+
+"multi_match": {
+  "query": "elasticsearch big data",
+  "fields": ["name^3", "description"],
+  "boost": 2.5
+}
+
+# 6.4 Understanding how a document was scored with explain
+
+Bạn có thể set explain: true để xem chi tiết cách tính điểm.
+
+"query": {
+  "match": {
+   "description": "elasticsearch"
+  }
+},
+"explain": true
+
